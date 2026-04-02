@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#060B14"/>
+  <title>أكاديمية التمريض</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN: LOGIN
+═══════════════════════════════════════════════ -->
+<div id="screen-login" class="screen active">
+  <div class="login-wrap">
+
+    <!-- Hero top (mobile) -->
+    <div class="login-hero">
+      <div class="logo-mark">🩺</div>
+      <h1 class="brand-title">أكاديمية التمريض</h1>
+      <p class="brand-sub">منصة التعليم الطبي المتخصصة والمحمية</p>
+      <div class="hero-pills">
+        <span class="hpill">🎓 ٦ كورسات</span>
+        <span class="hpill">🎬 فيديوهات محمية</span>
+        <span class="hpill">🏆 شهادات معتمدة</span>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h2>تسجيل الدخول</h2>
+        <p>أدخل بياناتك للوصول للمنصة</p>
+      </div>
+
+      <div class="field">
+        <label>البريد الإلكتروني</label>
+        <input id="login-email" type="email" placeholder="nurse@academy.com" value="nurse@academy.com" autocomplete="email"/>
+      </div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <div class="pass-wrap">
+          <input id="login-pass" type="password" placeholder="••••••••" value="123456" autocomplete="current-password"/>
+          <button class="eye-btn" onclick="togglePass()" type="button">👁</button>
+        </div>
+      </div>
+
+      <div id="login-err" class="alert alert-danger hide"></div>
+
+      <button class="btn btn-teal btn-full" onclick="doLogin()">
+        <span id="login-btn-text">دخول للمنصة</span>
+        <span class="arrow">←</span>
+      </button>
+
+      <div class="divider"><span>أو</span></div>
+
+      <button class="btn btn-gold btn-full" onclick="showScreen('payment')">
+        🔓 اشترك الآن — ٣٤٩ جنيه / شهر
+      </button>
+
+      <div class="demo-hint">
+        <strong>للتجربة:</strong> nurse@academy.com / 123456
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN: PAYMENT
+═══════════════════════════════════════════════ -->
+<div id="screen-payment" class="screen">
+  <div class="pay-topbar">
+    <button class="back-btn" onclick="showScreen('login')">
+      <span>→</span> رجوع
+    </button>
+    <div class="topbar-title">إتمام الاشتراك</div>
+    <div></div>
+  </div>
+
+  <div class="pay-layout">
+
+    <!-- Plan summary (top on mobile) -->
+    <div class="plan-card" id="plan-summary">
+      <div class="plan-header">
+        <span class="plan-icon">🩺</span>
+        <div>
+          <div class="plan-name">اشتراك أكاديمية التمريض</div>
+          <div class="plan-desc">وصول كامل لجميع المحتوى</div>
+        </div>
+      </div>
+      <div class="plan-price">٣٤٩ <span>جنيه / شهر</span></div>
+      <div class="plan-features">
+        <div class="pf-item"><span class="check">✓</span> ٦ كورسات تمريض متخصصة</div>
+        <div class="pf-item"><span class="check">✓</span> أكثر من ٢٠ فيديو علمي محمي</div>
+        <div class="pf-item"><span class="check">✓</span> بروتوكولات ومستندات طبية</div>
+        <div class="pf-item"><span class="check">✓</span> شهادة إتمام معتمدة</div>
+        <div class="pf-item"><span class="check">✓</span> دعم فني متخصص</div>
+      </div>
+    </div>
+
+    <!-- Payment form -->
+    <div class="pay-form-wrap">
+      <!-- Method selector -->
+      <div class="section-card">
+        <div class="section-title">١. اختار طريقة الدفع</div>
+        <div class="methods-grid">
+          <div class="method-item active" data-method="card" onclick="selectMethod('card',this)">
+            <span class="m-icon">💳</span>
+            <div>
+              <div class="m-name">كارت بنكي</div>
+              <div class="m-sub">Visa / Mastercard / Meeza</div>
+            </div>
+            <div class="m-radio"><div class="m-dot"></div></div>
+          </div>
+          <div class="method-item" data-method="instapay" onclick="selectMethod('instapay',this)">
+            <span class="m-icon">📲</span>
+            <div>
+              <div class="m-name">InstaPay</div>
+              <div class="m-sub">ادفع برقم الموبايل</div>
+            </div>
+            <div class="m-radio"><div class="m-dot"></div></div>
+          </div>
+          <div class="method-item" data-method="vodafone" onclick="selectMethod('vodafone',this)">
+            <span class="m-icon">📱</span>
+            <div>
+              <div class="m-name">Vodafone Cash</div>
+              <div class="m-sub">محفظة فودافون كاش</div>
+            </div>
+            <div class="m-radio"><div class="m-dot"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card form -->
+      <div class="section-card" id="form-card">
+        <div class="section-title">٢. بيانات الكارت</div>
+        <div class="field"><label>الاسم كامل</label><input type="text" placeholder="محمد أحمد علي"/></div>
+        <div class="field"><label>البريد الإلكتروني</label><input type="email" placeholder="email@example.com"/></div>
+        <div class="field"><label>رقم الكارت</label><input type="text" placeholder="0000 0000 0000 0000" dir="ltr" maxlength="19" oninput="fmtCard(this)"/></div>
+        <div class="field-row">
+          <div class="field"><label>تاريخ الانتهاء</label><input type="text" placeholder="MM/YY" dir="ltr" maxlength="5" oninput="fmtExp(this)"/></div>
+          <div class="field"><label>CVV</label><input type="text" placeholder="•••" dir="ltr" maxlength="3"/></div>
+        </div>
+      </div>
+
+      <!-- InstaPay form -->
+      <div class="section-card hide" id="form-instapay">
+        <div class="section-title">٢. التحويل عبر InstaPay</div>
+        <div class="transfer-box instapay-box">
+          <div class="tb-icon">📲</div>
+          <div class="tb-brand" style="color:#00C897">InstaPay</div>
+          <div class="tb-label">رقم InstaPay الخاص بالمنصة</div>
+          <!-- 👇 ضع رقم InstaPay هنا -->
+          <div class="tb-number" id="instapay-number" onclick="copyNum('instapay-number')">
+            01050602969
+          </div>
+          <div class="tb-copy-hint">اضغط على الرقم لنسخه</div>
+          <div class="tb-steps">
+            <div>١. حوّل ٣٤٩ جنيه على الرقم ده</div>
+            <div>٢. خد screenshot للتحويل</div>
+            <div>٣. ارفع الإيصال أدناه</div>
+          </div>
+        </div>
+        <div class="field"><label>اسم ملف الإيصال / رقم العملية</label><input type="text" placeholder="رقم العملية أو اسم الملف"/></div>
+        <div class="field"><label>رقم موبايلك المرسِل</label><input type="tel" placeholder="01XXXXXXXXX" dir="ltr"/></div>
+      </div>
+
+      <!-- Vodafone form -->
+      <div class="section-card hide" id="form-vodafone">
+        <div class="section-title">٢. التحويل عبر Vodafone Cash</div>
+        <div class="transfer-box voda-box">
+          <div class="tb-icon">📱</div>
+          <div class="tb-brand" style="color:#E60000">Vodafone Cash</div>
+          <div class="tb-label">رقم Vodafone Cash الخاص بالمنصة</div>
+          <!-- 👇 ضع رقم Vodafone Cash هنا -->
+          <div class="tb-number" id="voda-number" onclick="copyNum('voda-number')">
+            01050602969
+          </div>
+          <div class="tb-copy-hint">اضغط على الرقم لنسخه</div>
+          <div class="tb-steps">
+            <div>١. افتح تطبيق Vodafone Cash</div>
+            <div>٢. حوّل ٣٤٩ جنيه على الرقم ده</div>
+            <div>٣. خد screenshot للعملية</div>
+            <div>٤. ارفع الإيصال أدناه</div>
+          </div>
+        </div>
+        <div class="field"><label>رقم موبايلك المرسِل</label><input type="tel" placeholder="010XXXXXXXX" dir="ltr"/></div>
+        <div class="field"><label>رقم عملية التحويل</label><input type="text" placeholder="رقم العملية من الرسالة"/></div>
+      </div>
+
+      <!-- Pay button -->
+      <button class="btn btn-pay btn-full" id="pay-btn" onclick="doPay()">
+        <span id="pay-btn-text">💳 ادفع الآن — ٣٤٩ جنيه</span>
+      </button>
+      <div class="secure-note">🔒 بياناتك محمية · SSL مشفر · آمن 100%</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN: PAYMENT SUCCESS
+═══════════════════════════════════════════════ -->
+<div id="screen-pay-success" class="screen">
+  <div class="success-wrap">
+    <div class="success-icon">✅</div>
+    <div class="success-title">تم بنجاح!</div>
+    <div class="success-sub" id="success-msg">جارٍ تفعيل اشتراكك...</div>
+    <div class="success-loader">
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN: DASHBOARD
+═══════════════════════════════════════════════ -->
+<div id="screen-dash" class="screen">
+
+  <!-- Top bar -->
+  <header class="dash-header">
+    <button class="menu-btn" onclick="toggleSidebar()" id="menu-btn">☰</button>
+    <div class="dash-logo">🩺 أكاديمية التمريض</div>
+    <div class="header-avatar" id="header-avatar">ف</div>
+  </header>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sb-icon">🩺</div>
+      <div>
+        <div class="sb-name">أكاديمية التمريض</div>
+        <div class="sb-sub">المنصة الطبية المتخصصة</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="home" onclick="navTo('home',this)">
+        <span class="ni-icon">🏠</span><span>الرئيسية</span>
+      </button>
+      <button class="nav-item" data-page="courses" onclick="navTo('courses',this)">
+        <span class="ni-icon">📚</span><span>الكورسات</span>
+      </button>
+      <button class="nav-item" data-page="certs" onclick="navTo('certs',this)">
+        <span class="ni-icon">🏆</span><span>شهاداتي</span>
+      </button>
+      <button class="nav-item" data-page="profile" onclick="navTo('profile',this)">
+        <span class="ni-icon">👤</span><span>ملفي</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="su-avatar" id="su-avatar">ف</div>
+      <div class="su-info">
+        <div class="su-name" id="su-name">م. فاطمة الزهراء</div>
+        <span class="pill pill-gold">مشترك ✓</span>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">تسجيل الخروج</button>
+  </aside>
+
+  <!-- Main content -->
+  <main class="dash-main" id="dash-main">
+
+    <!-- PAGE: HOME -->
+    <div id="page-home" class="dash-page active">
+      <div class="page-header">
+        <h1 id="welcome-msg">أهلاً 👋</h1>
+        <p>استمر في رحلتك التعليمية الطبية</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-val" style="color:var(--teal)">6</div>
+          <div class="stat-label">الكورسات</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎬</div>
+          <div class="stat-val" style="color:var(--blue)">18</div>
+          <div class="stat-label">الفيديوهات</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📁</div>
+          <div class="stat-val" style="color:var(--gold)">13</div>
+          <div class="stat-label">الملفات</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-val" style="color:#A78BFA">2</div>
+          <div class="stat-label">شهاداتي</div>
+        </div>
+      </div>
+
+      <div class="section-label">الكورسات المتاحة</div>
+      <div class="courses-grid" id="home-courses"></div>
+    </div>
+
+    <!-- PAGE: COURSES -->
+    <div id="page-courses" class="dash-page">
+      <div class="page-header">
+        <h1>📚 جميع الكورسات</h1>
+      </div>
+      <div class="courses-list" id="all-courses-list"></div>
+    </div>
+
+    <!-- PAGE: COURSE DETAIL -->
+    <div id="page-course-detail" class="dash-page">
+      <button class="back-link" onclick="navTo('home',document.querySelector('[data-page=home]'))">
+        ← العودة للرئيسية
+      </button>
+      <div class="cd-header">
+        <span id="cd-emoji" class="cd-emoji"></span>
+        <div>
+          <div id="cd-title" class="cd-title"></div>
+          <div id="cd-author" class="cd-author"></div>
+        </div>
+      </div>
+
+      <!-- Video player -->
+      <div class="video-wrap">
+        <video id="course-video" controls controlsList="nodownload nofullscreen"
+          disablePictureInPicture oncontextmenu="return false">
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"/>
+        </video>
+        <div class="video-wm">🔒 محمي · أكاديمية التمريض</div>
+      </div>
+
+      <div class="video-info-bar">
+        <div id="active-vid-title" class="av-title"></div>
+        <div id="active-vid-dur" class="av-dur"></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-bar">
+        <button class="tab-btn active" data-tab="playlist" onclick="switchTab('playlist',this)">🎬 الفيديوهات</button>
+        <button class="tab-btn" data-tab="files" onclick="switchTab('files',this)">📁 الملفات</button>
+      </div>
+
+      <div id="tab-playlist" class="tab-content active">
+        <div id="playlist-container"></div>
+      </div>
+
+      <div id="tab-files" class="tab-content">
+        <div id="files-container"></div>
+        <div class="files-notice">🔒 الملفات محمية — عرض داخل المنصة فقط</div>
+      </div>
+    </div>
+
+    <!-- PAGE: CERTS -->
+    <div id="page-certs" class="dash-page">
+      <div class="page-header">
+        <h1>🏆 شهاداتي</h1>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-emoji">🫀</div>
+          <span class="pill pill-gold">✓ مكتمل</span>
+          <div class="cert-title">أساسيات التمريض الباطني والجراحي</div>
+          <div class="cert-date">📅 ١ مارس ٢٠٢٥</div>
+          <div class="cert-grade">التقدير: <strong>ممتاز</strong></div>
+          <button class="btn btn-ghost btn-sm" onclick="alert('تحميل الشهادة — قريباً')">⬇️ تنزيل الشهادة</button>
+        </div>
+        <div class="cert-card">
+          <div class="cert-emoji">🧠</div>
+          <span class="pill pill-gold">✓ مكتمل</span>
+          <div class="cert-title">تمريض الحالات الحرجة والطوارئ</div>
+          <div class="cert-date">📅 ١٥ مارس ٢٠٢٥</div>
+          <div class="cert-grade">التقدير: <strong>جيد جداً</strong></div>
+          <button class="btn btn-ghost btn-sm" onclick="alert('تحميل الشهادة — قريباً')">⬇️ تنزيل الشهادة</button>
+        </div>
+        <div class="cert-card cert-empty">
+          <div style="font-size:2.5rem;opacity:.3">🏆</div>
+          <p>أكمل الكورسات الباقية للحصول على شهادات إضافية</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: PROFILE -->
+    <div id="page-profile" class="dash-page">
+      <div class="page-header"><h1>👤 ملفي الشخصي</h1></div>
+      <div class="profile-wrap">
+        <div class="profile-top">
+          <div class="profile-avatar" id="profile-avatar">ف</div>
+          <div class="profile-name" id="profile-name">م. فاطمة الزهراء</div>
+          <span class="pill pill-gold">⭐ مشترك فعال</span>
+        </div>
+        <div class="profile-info">
+          <div class="pi-row"><span class="pi-label">📧 البريد</span><span class="pi-val" id="profile-email">nurse@academy.com</span></div>
+          <div class="pi-row"><span class="pi-label">📅 الاشتراك</span><span class="pi-val">١ مارس ٢٠٢٥</span></div>
+          <div class="pi-row"><span class="pi-label">⏳ الانتهاء</span><span class="pi-val">١ مارس ٢٠٢٦</span></div>
+          <div class="pi-row"><span class="pi-label">🎓 الكورسات</span><span class="pi-val">٦ كورسات متاحة</span></div>
+          <div class="pi-row"><span class="pi-label">🏆 الشهادات</span><span class="pi-val">٢ شهادة</span></div>
+        </div>
+        <div class="progress-section">
+          <div class="ps-title">تقدمك في الكورسات</div>
+          <div class="prog-item">
+            <div class="prog-header"><span>🫀 أساسيات التمريض الباطني</span><span class="prog-pct" style="color:var(--teal)">100%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-header"><span>🧠 تمريض الطوارئ والحرجة</span><span class="prog-pct" style="color:var(--teal)">75%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:75%"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-header"><span>👶 تمريض الأطفال</span><span class="prog-pct" style="color:var(--teal)">30%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:30%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom nav (mobile) -->
+  <nav class="bottom-nav">
+    <button class="bn-item active" data-page="home" onclick="navTo('home',this);bnActive(this)">
+      <span class="bn-icon">🏠</span><span class="bn-label">الرئيسية</span>
+    </button>
+    <button class="bn-item" data-page="courses" onclick="navTo('courses',this);bnActive(this)">
+      <span class="bn-icon">📚</span><span class="bn-label">الكورسات</span>
+    </button>
+    <button class="bn-item" data-page="certs" onclick="navTo('certs',this);bnActive(this)">
+      <span class="bn-icon">🏆</span><span class="bn-label">شهاداتي</span>
+    </button>
+    <button class="bn-item" data-page="profile" onclick="navTo('profile',this);bnActive(this)">
+      <span class="bn-icon">👤</span><span class="bn-label">ملفي</span>
+    </button>
+  </nav>
+
+</div>
+<!-- end dashboard -->
+
+<script src="app.js"></script>
+</body>
+</html>
